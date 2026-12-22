@@ -1,0 +1,275 @@
+:root {
+  --night: #07131f;
+  --night2: #0c2134;
+  --cream: #f4e7c8;
+  --gold: #f0b468;
+  --ember: #d1613d;
+  --ink: #07131f;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--cream);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 15%, rgba(180, 86, 52, .22), transparent 68%),
+    radial-gradient(ellipse 90% 55% at 50% 100%, rgba(29, 76, 102, .42), transparent 70%),
+    #050d17;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Keep the exact 9:16 stage so every HUD element and tap target stays on
+   screen on tall phones (iPhone/Android 19.5:9 just gets night-coloured
+   letterbox bands), tablets and desktop browsers. */
+#phone {
+  position: relative;
+  width: min(100vw, calc(100vh * 9 / 16));
+  width: min(100vw, calc(100dvh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  background: var(--night);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(240, 180, 100, .16), 0 26px 70px rgba(0, 0, 0, .55);
+  isolation: isolate;
+}
+
+#unity-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--night);
+  outline: none;
+  touch-action: none;
+}
+
+/* ---------- Loading page ---------- */
+#unity-loading-bar {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 60% 32% at 50% 58%, rgba(245, 155, 76, .22), transparent 72%),
+    radial-gradient(ellipse 90% 60% at 50% 110%, rgba(26, 72, 98, .68), transparent 75%),
+    linear-gradient(180deg, #07131f 0%, #0a1d2f 54%, #07131f 100%);
+  text-align: center;
+  padding: 24px;
+}
+
+.loader-seal {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  color: #f7e3be;
+  background: #b84235;
+  border-radius: 7px;
+  border: 1.5px solid rgba(255, 235, 197, .6);
+  box-shadow: 0 4px 0 rgba(24, 12, 18, .55);
+  font-family: "ShousuiBrush", "KaiTi", "STKaiti", serif;
+  font-size: 30px;
+  line-height: 1;
+  transform: rotate(-2deg);
+}
+
+.loader-title {
+  font-family: "ShousuiBrush", "KaiTi", "STKaiti", serif;
+  font-size: clamp(52px, 11vw, 80px);
+  line-height: 1.08;
+  color: var(--cream);
+  letter-spacing: .05em;
+  text-shadow: 0 3px 0 rgba(5, 13, 23, .8), 0 0 34px rgba(241, 181, 106, .16);
+}
+
+.loader-sub {
+  margin-top: 14px;
+  color: var(--gold);
+  font-size: clamp(12px, 2.7vw, 16px);
+  letter-spacing: .18em;
+  opacity: .9;
+}
+
+.loader-flame {
+  display: flex;
+  gap: 5px;
+  align-items: flex-end;
+  height: 30px;
+  margin-top: 28px;
+}
+
+.loader-flame i {
+  display: block;
+  width: 7px;
+  border-radius: 50% 50% 46% 46%;
+  background: linear-gradient(180deg, #ffe0a0, #e46f3e);
+  box-shadow: 0 0 16px rgba(255, 166, 80, .6);
+  animation: flicker 1.25s ease-in-out infinite alternate;
+}
+.loader-flame i:nth-child(1) { height: 15px; animation-delay: -.3s; opacity: .8; }
+.loader-flame i:nth-child(2) { height: 25px; animation-delay: -.65s; }
+.loader-flame i:nth-child(3) { height: 18px; animation-delay: -.1s; opacity: .85; }
+
+@keyframes flicker {
+  from { transform: scaleY(.82) translateY(2px); opacity: .7; }
+  to { transform: scaleY(1.05) translateY(-1px); opacity: 1; }
+}
+
+#unity-progress-bar-empty {
+  width: min(58vw, 220px);
+  height: 4px;
+  margin-top: 16px;
+  border-radius: 4px;
+  background: rgba(244, 231, 200, .14);
+  overflow: hidden;
+}
+
+#unity-progress-bar-full {
+  width: 0%;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #b84335 0%, #e1884e 50%, #f4c37a 100%);
+  transition: width .2s ease;
+}
+
+.loader-tip {
+  margin-top: 18px;
+  max-width: 260px;
+  min-height: 1.4em;
+  color: rgba(220, 205, 180, .72);
+  font-size: clamp(11px, 2.3vw, 14px);
+  line-height: 1.5;
+  letter-spacing: .05em;
+}
+
+/* ---------- Error ribbon ---------- */
+#unity-warning {
+  display: none;
+  position: absolute;
+  z-index: 9;
+  left: 12px;
+  right: 12px;
+  bottom: 16px;
+  pointer-events: none;
+}
+#unity-warning .banner {
+  margin-top: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #161017;
+  background: rgba(246, 215, 159, .96);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+  word-break: break-word;
+  pointer-events: auto;
+}
+#unity-warning .banner.error { background: rgba(206, 79, 63, .95); color: #fff6e8; }
+
+/* ---------- Fullscreen button after load ---------- */
+#fs-button {
+  position: fixed;
+  z-index: 12;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 226, 190, .38);
+  background: rgba(7, 19, 31, .46);
+  color: rgba(247, 226, 190, .8);
+  font-size: 17px;
+  line-height: 1;
+  opacity: .6;
+  transition: opacity .2s ease;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#fs-button:hover, #fs-button:active { opacity: 1; }
+
+/* ---------- Please rotate (phone held sideways) ---------- */
+#rotate-hint {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(6, 17, 29, .97);
+  text-align: center;
+}
+.rotate-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  color: var(--gold);
+  background: rgba(240, 180, 104, .1);
+  border: 1px solid rgba(240, 180, 104, .38);
+  font-size: 34px;
+  line-height: 1;
+}
+.rotate-title {
+  font-family: "ShousuiBrush", "KaiTi", "STKaiti", serif;
+  font-size: 36px;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+.rotate-sub {
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(236, 223, 196, .7);
+  letter-spacing: .04em;
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #rotate-hint { display: flex; }
+}
+
+/* On very short desktop windows retain a comfortable phone column. */
+@media (max-height: 560px) and (orientation: portrait) {
+  #unity-loading-bar { padding: 12px; }
+  .loader-sub { margin-top: 8px; }
+  .loader-flame { margin-top: 12px; height: 20px; }
+  #unity-progress-bar-empty { margin-top: 10px; }
+  .loader-tip { margin-top: 10px; }
+  .loader-seal { width: 32px; height: 32px; font-size: 22px; margin-bottom: 8px; }
+}
